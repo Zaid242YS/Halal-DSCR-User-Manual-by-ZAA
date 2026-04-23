@@ -1,0 +1,1336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BMPA DSCR Analyzer — User Manual | Prof. Zaid Ansari</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --navy: #0a1628;
+  --navy-mid: #122040;
+  --navy-light: #1e3560;
+  --gold: #c8972a;
+  --gold-light: #e6b84a;
+  --gold-pale: #f5e6c0;
+  --gold-faint: #fdf7e8;
+  --cream: #faf6ee;
+  --white: #ffffff;
+  --text: #1a2a44;
+  --text-mid: #3a4e6e;
+  --text-muted: #7a8aaa;
+  --border: rgba(200, 151, 42, 0.18);
+  --border-light: #e8eaf0;
+  --success: #1a6e4a;
+  --warning: #a05a00;
+  --danger: #8b1a1a;
+  --shadow-sm: 0 2px 10px rgba(10,22,40,0.07);
+  --shadow-md: 0 6px 24px rgba(10,22,40,0.11);
+  --r: 12px;
+  --r-sm: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Serif 4', Georgia, serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* ── SIDEBAR ── */
+.layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 270px;
+  flex-shrink: 0;
+  background: var(--navy);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 200;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200,151,42,0.3) transparent;
+  transition: transform 0.3s ease;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(200,151,42,0.3); border-radius: 4px; }
+
+.sidebar-header {
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid rgba(200,151,42,0.25);
+  background: rgba(0,0,0,0.2);
+}
+.sidebar-bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 16px;
+  color: var(--gold-light);
+  text-align: center;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+.sidebar-logo {
+  display: flex; align-items: center; gap: 10px;
+}
+.sidebar-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Amiri', serif;
+  font-size: 18px; color: var(--navy);
+  font-weight: 700; flex-shrink: 0;
+}
+.sidebar-name h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--white); line-height: 1.3;
+}
+.sidebar-name p {
+  font-size: 9px; color: var(--gold-light);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  font-family: 'Source Serif 4', serif;
+  font-weight: 300; margin-top: 2px;
+}
+
+.sidebar-label {
+  font-size: 9px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: rgba(200,151,42,0.6);
+  padding: 18px 20px 6px;
+  font-family: 'Source Serif 4', serif;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 20px;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-family: 'Source Serif 4', serif;
+  transition: all 0.18s;
+  border-left: 3px solid transparent;
+}
+.nav-item:hover {
+  color: var(--gold-light);
+  background: rgba(200,151,42,0.07);
+}
+.nav-item.active {
+  color: var(--gold-light);
+  border-left-color: var(--gold);
+  background: rgba(200,151,42,0.1);
+}
+.nav-item .nav-num {
+  width: 20px; height: 20px;
+  background: rgba(200,151,42,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: var(--gold-light);
+  flex-shrink: 0; font-family: 'Source Serif 4', serif;
+}
+.nav-sub {
+  padding: 6px 20px 6px 50px;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  font-size: 11px;
+  font-family: 'Source Serif 4', serif;
+  display: block;
+  transition: color 0.18s;
+}
+.nav-sub:hover { color: var(--gold-light); }
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(200,151,42,0.2);
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  line-height: 1.6;
+  margin-top: auto;
+}
+
+/* ── MOBILE TOGGLE ── */
+.mob-toggle {
+  display: none;
+  position: fixed;
+  top: 12px; left: 12px;
+  z-index: 300;
+  background: var(--navy);
+  color: var(--gold-light);
+  border: none; border-radius: 8px;
+  width: 42px; height: 42px;
+  font-size: 18px; cursor: pointer;
+  box-shadow: var(--shadow-md);
+  align-items: center; justify-content: center;
+}
+
+/* ── MAIN CONTENT ── */
+.content {
+  margin-left: 270px;
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 55%, var(--navy-light) 100%);
+  padding: 60px 56px 52px;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,151,42,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: 'ب';
+  position: absolute;
+  bottom: -20px; right: 48px;
+  font-family: 'Amiri', serif;
+  font-size: 200px;
+  color: rgba(200,151,42,0.06);
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-bismillah {
+  font-family: 'Amiri', serif;
+  font-size: 24px; color: var(--gold-light);
+  margin-bottom: 18px; letter-spacing: 1px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px; font-weight: 700;
+  line-height: 1.2; margin-bottom: 10px;
+  color: var(--white);
+}
+.hero h1 em { color: var(--gold-light); font-style: normal; }
+.hero-sub {
+  font-size: 14px; color: rgba(255,255,255,0.65);
+  max-width: 540px; line-height: 1.7;
+  font-weight: 300;
+}
+.hero-meta {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  margin-top: 28px;
+}
+.hero-badge {
+  background: rgba(200,151,42,0.15);
+  border: 1px solid rgba(200,151,42,0.35);
+  color: var(--gold-light);
+  padding: 5px 14px; border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  font-family: 'Source Serif 4', serif;
+}
+
+/* ── PROGRESS BAR ── */
+.reading-bar {
+  height: 3px;
+  background: rgba(200,151,42,0.15);
+  position: sticky; top: 0; z-index: 150;
+}
+.reading-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ── ARTICLE BODY ── */
+.article { padding: 48px 56px 80px; max-width: 820px; }
+
+/* ── SECTIONS ── */
+.chapter {
+  margin-bottom: 52px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.chapter.visible { opacity: 1; transform: translateY(0); }
+
+.chapter-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+}
+.chapter-num {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; color: var(--gold-light);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+.chapter-title {
+  flex: 1;
+}
+.chapter-title h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 700;
+  color: var(--navy); line-height: 1.2;
+}
+.chapter-title p {
+  font-size: 12px; color: var(--text-muted);
+  margin-top: 3px; letter-spacing: 0.3px;
+}
+
+/* ── TYPOGRAPHY ── */
+p { margin-bottom: 14px; color: var(--text-mid); }
+h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 600;
+  color: var(--navy); margin: 28px 0 10px;
+}
+h4 {
+  font-size: 13px; font-weight: 700;
+  color: var(--navy); text-transform: uppercase;
+  letter-spacing: 1px; margin: 20px 0 8px;
+  font-family: 'Source Serif 4', serif;
+}
+strong { color: var(--navy); }
+em { color: var(--text-mid); font-style: italic; }
+
+/* ── CALLOUT BOXES ── */
+.callout {
+  border-radius: var(--r-sm);
+  padding: 16px 20px;
+  margin: 20px 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.callout-gold {
+  background: var(--gold-faint);
+  border-left: 4px solid var(--gold);
+  color: #6a4a00;
+}
+.callout-navy {
+  background: #eef2f9;
+  border-left: 4px solid var(--navy-light);
+  color: #1a2a44;
+}
+.callout-green {
+  background: #eaf5ef;
+  border-left: 4px solid #1a6e4a;
+  color: #0f4028;
+}
+.callout-red {
+  background: #fdecea;
+  border-left: 4px solid #c44;
+  color: #5a0a0a;
+}
+.callout-icon { font-size: 16px; margin-right: 6px; }
+.callout strong { color: inherit; }
+
+/* ── AYAT BOX ── */
+.ayat {
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  border-radius: var(--r);
+  padding: 22px 28px;
+  margin: 24px 0;
+  text-align: center;
+}
+.ayat-ar {
+  font-family: 'Amiri', serif;
+  font-size: 22px; color: var(--gold-light);
+  line-height: 1.9; margin-bottom: 10px;
+}
+.ayat-tr { font-size: 12px; color: rgba(255,255,255,0.72); font-style: italic; }
+.ayat-ref { font-size: 10px; color: var(--gold-light); margin-top: 8px; font-weight: 600; letter-spacing: 1px; font-family: 'Source Serif 4', serif; }
+
+/* ── STEP LIST ── */
+.steps { margin: 16px 0 24px; }
+.step {
+  display: flex; gap: 14px; align-items: flex-start;
+  margin-bottom: 14px;
+}
+.step-num {
+  width: 28px; height: 28px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: var(--navy);
+  margin-top: 2px;
+  font-family: 'Source Serif 4', serif;
+}
+.step-body { flex: 1; }
+.step-title { font-weight: 700; color: var(--navy); font-size: 14px; margin-bottom: 3px; }
+.step-desc { font-size: 13px; color: var(--text-mid); line-height: 1.65; }
+
+/* ── TABLE ── */
+.table-wrap { overflow-x: auto; margin: 18px 0; border-radius: var(--r); box-shadow: var(--shadow-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead tr { background: var(--navy); }
+th {
+  color: var(--gold-light); padding: 12px 14px;
+  text-align: left; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 1px;
+  font-family: 'Source Serif 4', serif; font-weight: 600;
+}
+td { padding: 11px 14px; border-bottom: 1px solid var(--border-light); color: var(--text-mid); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(200,151,42,0.04); }
+.tg { color: var(--success); font-weight: 700; }
+.tw { color: var(--warning); font-weight: 700; }
+.tr { color: var(--danger); font-weight: 700; }
+
+/* ── FIELD CARD ── */
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+.field-card {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-sm);
+  padding: 14px 16px;
+  transition: box-shadow 0.2s;
+}
+.field-card:hover { box-shadow: var(--shadow-sm); }
+.field-card .fc-label {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--text-muted); margin-bottom: 5px;
+  font-family: 'Source Serif 4', serif;
+}
+.field-card .fc-name {
+  font-size: 13.5px; font-weight: 700;
+  color: var(--navy); margin-bottom: 5px;
+}
+.field-card .fc-desc { font-size: 12px; color: var(--text-mid); line-height: 1.55; }
+.field-card .fc-example {
+  font-size: 11px; color: var(--gold);
+  margin-top: 6px; font-weight: 600;
+  font-style: italic;
+}
+.fc-required { color: var(--danger); font-size: 10px; margin-left: 4px; }
+
+/* ── FORMULA BOX ── */
+.formula {
+  background: var(--navy);
+  border-radius: var(--r-sm);
+  padding: 16px 20px;
+  margin: 18px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; color: var(--gold-light);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+.formula .f-eq { color: rgba(255,255,255,0.5); margin: 0 8px; }
+.formula .f-note { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 8px; font-family: 'Source Serif 4', serif; display: block; }
+
+/* ── METRIC BADGE ── */
+.m-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+  font-family: 'Source Serif 4', serif;
+  margin: 2px;
+}
+.mb-pass { background: #eaf5ef; color: var(--success); border: 1px solid #8ecfaa; }
+.mb-warn { background: #fff8e6; color: var(--warning); border: 1px solid #e8c060; }
+.mb-fail { background: #fdecea; color: var(--danger); border: 1px solid #e88; }
+
+/* ── TAB VISUAL ── */
+.tab-visual {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0;
+}
+.tv-tab {
+  background: var(--white);
+  border: 1.5px solid var(--border-light);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px; color: var(--text-mid);
+  font-weight: 600;
+  transition: all 0.18s;
+  cursor: default;
+}
+.tv-tab.active-tab {
+  background: var(--navy);
+  color: var(--gold-light);
+  border-color: var(--navy);
+}
+.tv-tab:hover { border-color: var(--gold); color: var(--navy); }
+
+/* ── DIVIDER ── */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 36px 0;
+}
+
+/* ── QUICK REF CARD ── */
+.qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.qr-card {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-sm);
+  padding: 14px 16px;
+  border-left: 3px solid var(--gold);
+}
+.qr-card h4 { margin: 0 0 6px; font-size: 12px; color: var(--navy); }
+.qr-card p { margin: 0; font-size: 12px; color: var(--text-mid); line-height: 1.55; }
+
+/* ── CHECKLIST ── */
+.checklist { list-style: none; margin: 12px 0 20px; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--border-light);
+  font-size: 13.5px; color: var(--text-mid);
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist .cl-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.checklist strong { color: var(--navy); }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.55);
+  padding: 28px 56px;
+  font-size: 11px; line-height: 1.7;
+}
+.footer .f-ar {
+  font-family: 'Amiri', serif;
+  font-size: 18px; color: var(--gold-light);
+  margin-bottom: 8px;
+}
+.footer strong { color: var(--gold-light); }
+
+/* ── PRINT ── */
+@media print {
+  .sidebar, .mob-toggle, .reading-bar { display: none; }
+  .content { margin-left: 0; }
+  .chapter { opacity: 1; transform: none; }
+  .hero { padding: 30px; }
+  .article { padding: 24px; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-270px); }
+  .sidebar.open { transform: translateX(0); box-shadow: 4px 0 30px rgba(0,0,0,0.3); }
+  .content { margin-left: 0; }
+  .mob-toggle { display: flex; }
+  .hero { padding: 56px 24px 40px; }
+  .article { padding: 32px 24px 60px; }
+  .hero h1 { font-size: 28px; }
+  .field-grid, .qr-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<button class="mob-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+
+<div class="layout">
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div class="sidebar-logo">
+      <div class="sidebar-icon">ب</div>
+      <div class="sidebar-name">
+        <h2>BMPA DSCR Analyzer</h2>
+        <p>User Manual · Prof. Zaid Ansari</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-label">Getting Started</div>
+  <a href="#overview" class="nav-item active"><span class="nav-num">1</span> Overview & Purpose</a>
+  <a href="#quick-start" class="nav-item"><span class="nav-num">2</span> Quick Start Guide</a>
+  <a href="#navigation" class="nav-item"><span class="nav-num">3</span> Navigation & Layout</a>
+
+  <div class="sidebar-label">The Six Tabs</div>
+  <a href="#tab-dscr" class="nav-item"><span class="nav-num">4</span> DSCR Calculator</a>
+  <a href="#tab-shariah" class="nav-item nav-sub" href="#tab-shariah">→ Input Fields</a>
+  <a href="#tab-shariah" class="nav-item"><span class="nav-num">5</span> Shariah Screening</a>
+  <a href="#tab-cashflow" class="nav-item"><span class="nav-num">6</span> Cash Flow Analysis</a>
+  <a href="#tab-benchmarks" class="nav-item"><span class="nav-num">7</span> Investor Benchmarks</a>
+  <a href="#tab-creed" class="nav-item"><span class="nav-num">8</span> Creed-to-Commerce</a>
+  <a href="#tab-report" class="nav-item"><span class="nav-num">9</span> Summary Report</a>
+
+  <div class="sidebar-label">Reference</div>
+  <a href="#formulas" class="nav-item"><span class="nav-num">10</span> Formulas Explained</a>
+  <a href="#benchmarks-ref" class="nav-item"><span class="nav-num">11</span> Benchmark Reference</a>
+  <a href="#shariah-ref" class="nav-item"><span class="nav-num">12</span> Shariah Framework</a>
+  <a href="#faq" class="nav-item"><span class="nav-num">13</span> FAQ</a>
+
+  <div class="sidebar-footer">
+    The Balanced Middle Path Academy, LLC<br/>
+    Creed-to-Commerce™ · Kuala Lumpur, MY<br/>
+    <strong style="color:var(--gold-light)">جزاكم الله خيراً</strong>
+  </div>
+</aside>
+
+<!-- ══════════ MAIN CONTENT ══════════ -->
+<main class="content">
+
+  <div class="reading-bar"><div class="reading-progress" id="readingBar"></div></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <h1>BMPA DSCR Analyzer<br/><em>User Manual</em></h1>
+    <p class="hero-sub">A complete guide to using the Shariah-Compliant DSCR Real Estate Investment Analyzer — developed by Prof. Zaid Ansari under the Creed-to-Commerce™ methodology of The Balanced Middle Path Academy.</p>
+    <div class="hero-meta">
+      <span class="hero-badge">📊 DSCR Investing</span>
+      <span class="hero-badge">☪️ Shariah Compliant</span>
+      <span class="hero-badge">🌙 Creed-to-Commerce™</span>
+      <span class="hero-badge">Prof. Zaid Ansari (ABD)</span>
+    </div>
+  </div>
+
+  <div class="article">
+
+    <!-- ══ 1. OVERVIEW ══ -->
+    <div class="chapter" id="overview">
+      <div class="chapter-header">
+        <div class="chapter-num">1</div>
+        <div class="chapter-title">
+          <h2>Overview & Purpose</h2>
+          <p>What this tool does and who it's for</p>
+        </div>
+      </div>
+
+      <div class="ayat">
+        <div class="ayat-ar">وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا</div>
+        <div class="ayat-tr">"Allah has permitted trade and forbidden riba (interest)."</div>
+        <div class="ayat-ref">Al-Baqarah 2:275</div>
+      </div>
+
+      <p>The <strong>BMPA DSCR Analyzer</strong> is a standalone HTML application developed by <strong>Professor Zaid Ansari (ABD)</strong>, Founder of The Balanced Middle Path Academy, LLC (BMPA). It is purpose-built for <strong>Muslim real estate investors</strong> who want to evaluate investment properties through both a financial and Shariah-compliance lens simultaneously.</p>
+
+      <p>Unlike conventional DSCR calculators, this tool integrates the <strong>Creed-to-Commerce™ framework</strong> — Professor Ansari's proprietary methodology — which grounds every financial decision in Islamic principles, ensuring that profitability and piety are never in conflict.</p>
+
+      <h3>Who Should Use This Tool</h3>
+      <ul class="checklist">
+        <li><span class="cl-icon">🏠</span><div><strong>Muslim real estate investors</strong> evaluating DSCR loans or Islamic bank financing for rental property</div></li>
+        <li><span class="cl-icon">🌍</span><div><strong>Global South Muslim professionals</strong> seeking halal wealth-building through property investment in the US, Malaysia, GCC, and beyond</div></li>
+        <li><span class="cl-icon">📚</span><div><strong>BMPA students and clients</strong> applying the Creed-to-Commerce framework to real investment decisions</div></li>
+        <li><span class="cl-icon">🏦</span><div><strong>Islamic finance practitioners</strong> who need a quick DSCR screening tool aligned with AAOIFI standards</div></li>
+      </ul>
+
+      <div class="callout callout-gold">
+        <span class="callout-icon">📌</span><strong>Important Disclaimer:</strong> This tool is for educational and analytical purposes. It does not constitute a binding fatwa, financial advice, or legal opinion. Always consult a qualified Islamic scholar for binding rulings and a licensed financial advisor for investment decisions.
+      </div>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ══ 2. QUICK START ══ -->
+    <div class="chapter" id="quick-start">
+      <div class="chapter-header">
+        <div class="chapter-num">2</div>
+        <div class="chapter-title">
+          <h2>Quick Start Guide</h2>
+          <p>Analyze your first property in 5 minutes</p>
+        </div>
+      </div>
+
+      <p>Follow these steps to run a complete Shariah-compliant DSCR analysis on any investment property:</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Open the DSCR Calculator Tab</div>
+            <div class="step-desc">The app opens on the DSCR Calculator by default. This is your primary input screen. Have your property's rental income data and financing terms ready.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Enter Property Income</div>
+            <div class="step-desc">Input your <strong>Gross Monthly Rental Income</strong>, <strong>Vacancy Rate</strong> (typically 5–10%), and any additional monthly income (parking, laundry, storage).</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">Select Your Halal Financing Structure</div>
+            <div class="step-desc">Choose from <em>Diminishing Musharakah</em>, <em>Murabaha</em>, or <em>Ijarah wa Iqtina</em>. Enter your monthly financing payment and property purchase price.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-title">Enter Annual Operating Expenses</div>
+            <div class="step-desc">Fill in property taxes, insurance, HOA fees, maintenance budget, property management fees, and any other recurring costs.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <div class="step-title">Review Your Results Instantly</div>
+            <div class="step-desc">The app calculates your <strong>DSCR, NOI, Cash Flow, Cap Rate, GRM, Cash-on-Cash Return</strong>, and more in real time. A color-coded verdict banner tells you immediately if the property qualifies.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <div class="step-title">Run the Shariah Screen</div>
+            <div class="step-desc">Navigate to the <strong>Shariah Screening</strong> tab. Check all applicable boxes and click <em>Run Shariah Screen</em> to get a full compliance verdict.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">7</div>
+          <div class="step-body">
+            <div class="step-title">Review the Summary Report</div>
+            <div class="step-desc">The <strong>Summary Report</strong> tab auto-generates a full 7-point BMPA scorecard covering both financial and Shariah criteria.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-green">
+        <span class="callout-icon">✅</span><strong>Pro Tip:</strong> Always run the <em>Shariah Screening</em> tab <em>before</em> making a final decision, even if the DSCR numbers look excellent. As Professor Ansari teaches: <em>barakah comes from purity of source, not merely efficiency of return.</em>
+      </div>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ══ 3. NAVIGATION ══ -->
+    <div class="chapter" id="navigation">
+      <div class="chapter-header">
+        <div class="chapter-num">3</div>
+        <div class="chapter-title">
+          <h2>Navigation & Layout</h2>
+          <p>Understanding the interface structure</p>
+        </div>
+      </div>
+
+      <p>The BMPA DSCR Analyzer is organized into <strong>six tabs</strong> accessible from the navigation bar at the top of the page. Each tab serves a distinct analytical purpose:</p>
+
+      <div class="tab-visual">
+        <div class="tv-tab active-tab">📊 DSCR Calculator</div>
+        <div class="tv-tab">☪️ Shariah Screening</div>
+        <div class="tv-tab">💰 Cash Flow Analysis</div>
+        <div class="tv-tab">📐 Investor Benchmarks</div>
+        <div class="tv-tab">🌙 Creed-to-Commerce</div>
+        <div class="tv-tab">📋 Summary Report</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tab</th><th>Primary Function</th><th>When to Use</th></tr></thead>
+          <tbody>
+            <tr><td><strong>📊 DSCR Calculator</strong></td><td>Core income, expense, and DSCR analysis</td><td>First — always start here</td></tr>
+            <tr><td><strong>☪️ Shariah Screening</strong></td><td>Property & financing compliance check</td><td>Before making any offer</td></tr>
+            <tr><td><strong>💰 Cash Flow Analysis</strong></td><td>12-month pro forma + 5-year projection</td><td>After initial qualification</td></tr>
+            <tr><td><strong>📐 Investor Benchmarks</strong></td><td>Industry KPI standards and lender thresholds</td><td>Reference when evaluating results</td></tr>
+            <tr><td><strong>🌙 Creed-to-Commerce</strong></td><td>Framework principles and decision matrix</td><td>For education and grounding</td></tr>
+            <tr><td><strong>📋 Summary Report</strong></td><td>Full auto-generated investment scorecard</td><td>Final review before decision</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Header Elements</h3>
+      <p>The header contains the <strong>BMPA logo and branding</strong>, the <em>Bismillah</em> in Arabic at center, and three status badges confirming Shariah Compliance, DSCR readiness, and Professor Ansari's authorship. A gold tagline reads: <em>"Halal Wealth · Principled Investment · Global South Excellence."</em></p>
+
+      <h3>Color-Coded Feedback System</h3>
+      <p>Throughout the app, results are color-coded for instant comprehension:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px;">
+        <span class="m-badge mb-pass">✅ Green = Pass / Good</span>
+        <span class="m-badge mb-warn">⚠️ Amber = Marginal / Warning</span>
+        <span class="m-badge mb-fail">❌ Red = Fail / Action Required</span>
+      </div>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ══ 4. DSCR CALCULATOR ══ -->
+    <div class="chapter" id="tab-dscr">
+      <div class="chapter-header">
+        <div class="chapter-num">4</div>
+        <div class="chapter-title">
+          <h2>DSCR Calculator Tab</h2>
+          <p>The core financial analysis engine</p>
+        </div>
+      </div>
+
+      <p>This is the primary working tab. All values update in <strong>real time</strong> — there is no "Calculate" button to press. As you type, all metrics on the right side refresh automatically.</p>
+
+      <h3>Section A — Property Income</h3>
+      <div class="field-grid">
+        <div class="field-card">
+          <div class="fc-label">Field 1 <span class="fc-required">★ Required</span></div>
+          <div class="fc-name">Gross Monthly Rental Income</div>
+          <div class="fc-desc">The total rent you expect to collect each month at full occupancy — before any vacancy adjustments.</div>
+          <div class="fc-example">Example: $3,500/mo for a single-family rental</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-label">Field 2</div>
+          <div class="fc-name">Vacancy Rate (%)</div>
+          <div class="fc-desc">The estimated percentage of time the property will be unoccupied. Industry standard: 5% residential, 10–15% commercial.</div>
+          <div class="fc-example">Recommended default: 5%</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-label">Field 3</div>
+          <div class="fc-name">Other Monthly Income</div>
+          <div class="fc-desc">Any additional income from the property: parking fees, laundry machines, storage units, pet fees, etc.</div>
+          <div class="fc-example">Leave at $0 if none applies</div>
+        </div>
+      </div>
+
+      <h3>Section B — Halal Financing Structure</h3>
+
+      <div class="callout callout-navy">
+        <span class="callout-icon">📚</span><strong>Shariah Note:</strong> DSCR financing must use one of three approved Islamic structures. Conventional interest-bearing mortgages are not permissible under Shariah and will be flagged in the Shariah Screening tab.
+      </div>
+
+      <div class="field-grid">
+        <div class="field-card">
+          <div class="fc-label">Field 4</div>
+          <div class="fc-name">Financing Type</div>
+          <div class="fc-desc">Select your Shariah-compliant financing product. This is used for classification in the Shariah screen — the DSCR calculation uses your actual monthly payment regardless of structure type.</div>
+          <div class="fc-example">Musharakah Mutanaqisah is the BMPA preferred choice</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-label">Field 5 <span class="fc-required">★ Required</span></div>
+          <div class="fc-name">Monthly Halal Financing Payment</div>
+          <div class="fc-desc">Your actual monthly payment to your Islamic finance provider — the equivalent of a mortgage P&I payment in conventional financing. This is your "debt service" for DSCR purposes.</div>
+          <div class="fc-example">Example: $2,100/mo for a $350k property at 25% down</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-label">Field 6</div>
+          <div class="fc-name">Property Purchase Price</div>
+          <div class="fc-desc">The total acquisition price of the property. Used to calculate Cap Rate and Cash-on-Cash Return. Required for these metrics — DSCR still calculates without it.</div>
+          <div class="fc-example">Example: $350,000</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-label">Field 7</div>
+          <div class="fc-name">Down Payment / Equity (%)</div>
+          <div class="fc-desc">The percentage of the purchase price you are contributing as equity. BMPA recommends a minimum of 25% to reduce financing burden and meet most Islamic lender requirements.</div>
+          <div class="fc-example">BMPA recommendation: 25%+</div>
+        </div>
+      </div>
+
+      <h3>Section C — Annual Operating Expenses</h3>
+      <p>Enter all regular operating costs. These are used to calculate your <strong>Net Operating Income (NOI)</strong>, which is the foundation of your DSCR calculation.</p>
+
+      <div class="field-grid">
+        <div class="field-card">
+          <div class="fc-label">Annual</div>
+          <div class="fc-name">Property Taxes</div>
+          <div class="fc-desc">Annual real estate tax bill. The app divides by 12 for monthly calculations.</div>
+          <div class="fc-example">Example: $4,200/year = $350/month</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-label">Annual</div>
+          <div class="fc-name">Insurance</div>
+          <div class="fc-desc">Annual landlord/property insurance premium. Use Takaful (Islamic insurance) where available.</div>
+          <div class="fc-example">Example: $1,800/year = $150/month</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-label">Monthly</div>
+          <div class="fc-name">HOA Fees</div>
+          <div class="fc-desc">Monthly Homeowners Association fees, if applicable. Enter $0 if the property has no HOA.</div>
+          <div class="fc-example">Example: $200/month for a condo</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-label">Annual</div>
+          <div class="fc-name">Maintenance</div>
+          <div class="fc-desc">Annual budget for repairs and upkeep. A common rule: 1% of property value annually. BMPA recommends budgeting conservatively.</div>
+          <div class="fc-example">Example: $3,500/year on a $350k property</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-label">Monthly</div>
+          <div class="fc-name">Property Management</div>
+          <div class="fc-desc">Monthly fee to a property management company if you are not self-managing. Typically 8–12% of monthly rent.</div>
+          <div class="fc-example">Example: $315/mo = ~9% of $3,500 rent</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-label">Annual</div>
+          <div class="fc-name">Other Expenses</div>
+          <div class="fc-desc">Any additional costs: accounting, legal, utilities paid by landlord, landscaping, pest control, etc.</div>
+          <div class="fc-example">Example: $500/year miscellaneous</div>
+        </div>
+      </div>
+
+      <h3>Reading Your Results</h3>
+      <p>The right column of the DSCR tab displays all calculated metrics in real time:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th>What It Means</th><th>Pass Threshold</th></tr></thead>
+          <tbody>
+            <tr><td><strong>DSCR Ratio</strong></td><td>Net Operating Income ÷ Monthly Debt Service</td><td class="tg">≥ 1.25</td></tr>
+            <tr><td><strong>Monthly NOI</strong></td><td>Effective Income minus Operating Expenses</td><td class="tg">> $0</td></tr>
+            <tr><td><strong>Monthly Cash Flow</strong></td><td>NOI minus Financing Payment</td><td class="tg">≥ $300</td></tr>
+            <tr><td><strong>Cap Rate</strong></td><td>Annual NOI ÷ Purchase Price × 100</td><td class="tg">≥ 5–6%</td></tr>
+            <tr><td><strong>Gross Rent Multiplier</strong></td><td>Purchase Price ÷ Annual Gross Rent</td><td class="tg">< 12</td></tr>
+            <tr><td><strong>Cash-on-Cash Return</strong></td><td>Annual Cash Flow ÷ Down Payment × 100</td><td class="tg">≥ 8%</td></tr>
+            <tr><td><strong>Expense Ratio</strong></td><td>Total Expenses ÷ Effective Income × 100</td><td class="tg">< 45–50%</td></tr>
+            <tr><td><strong>Break-Even Occupancy</strong></td><td>% occupancy needed to cover all costs</td><td class="tg">< 80–85%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ══ 5. SHARIAH SCREENING ══ -->
+    <div class="chapter" id="tab-shariah">
+      <div class="chapter-header">
+        <div class="chapter-num">5</div>
+        <div class="chapter-title">
+          <h2>Shariah Screening Tab</h2>
+          <p>Five-pillar investment purity check</p>
+        </div>
+      </div>
+
+      <div class="ayat">
+        <div class="ayat-ar">يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَذَرُوا مَا بَقِيَ مِنَ الرِّبَا</div>
+        <div class="ayat-tr">"O you who believe, fear Allah and give up what remains of riba, if you are true believers."</div>
+        <div class="ayat-ref">Al-Baqarah 2:278</div>
+      </div>
+
+      <p>The Shariah Screening tab evaluates your investment against <strong>8 purity criteria</strong> plus tenant type and financing institution. This screen runs independently from the DSCR calculation — you must click <strong>"Run Shariah Screen"</strong> to generate results.</p>
+
+      <h3>The 8-Point Property Use Checklist</h3>
+      <p>Check any box that applies to the property. A clean result requires <em>all critical boxes to remain unchecked</em> (i.e., none of these prohibited uses are present):</p>
+
+      <ul class="checklist">
+        <li><span class="cl-icon">☑️</span><div><strong>No Alcohol-Related Business</strong> — No liquor store, bar, brewery, or alcohol distribution. <em>(Critical)</em></div></li>
+        <li><span class="cl-icon">☑️</span><div><strong>No Pork Products Business</strong> — No pork processing, distribution, or predominantly pork restaurant. <em>(Critical)</em></div></li>
+        <li><span class="cl-icon">☑️</span><div><strong>No Gambling / Casino</strong> — No casino, sports betting, online gambling, or lottery operations. <em>(Critical)</em></div></li>
+        <li><span class="cl-icon">☑️</span><div><strong>No Riba-Based Financing</strong> — Property financed through halal Islamic finance only. <em>(Critical)</em></div></li>
+        <li><span class="cl-icon">☑️</span><div><strong>No Adult / Immoral Business</strong> — No adult entertainment, nightclub, or morally objectionable tenant. <em>(Critical)</em></div></li>
+        <li><span class="cl-icon">☑️</span><div><strong>No Weapons / Defense Industry</strong> — No arms dealer or weapons manufacturing. <em>(Non-critical — flagged as warning)</em></div></li>
+        <li><span class="cl-icon">☑️</span><div><strong>Clear Halal Property Title</strong> — No disputed ownership or fraudulent title. <em>(Non-critical)</em></div></li>
+        <li><span class="cl-icon">☑️</span><div><strong>Community Benefit</strong> — Property provides positive use to the community. <em>(Non-critical — aspirational)</em></div></li>
+      </ul>
+
+      <div class="callout callout-red">
+        <span class="callout-icon">❌</span><strong>Critical vs. Non-Critical:</strong> A <em>Critical</em> failure means the investment is <strong>not Shariah-permissible</strong> and should not proceed regardless of DSCR numbers. A non-critical flag is a <em>warning</em> that requires scholarly consultation but does not automatically disqualify the investment.
+      </div>
+
+      <h3>Tenant Type & Financing Institution</h3>
+      <p>Select the <strong>Current Tenant Type</strong> from the dropdown. If you select "Commercial – Haram Business," the screen will automatically record a critical failure.</p>
+      <p>Select your <strong>Financing Institution</strong>. Choosing "Conventional Bank" will trigger a critical riba failure in the results, regardless of what else was checked.</p>
+
+      <h3>Scholar Reference Panel</h3>
+      <p>The right column displays guiding quotes from classical scholars — Ibn Taymiyyah, Ibn al-Qayyim, and Sheikh Ibn 'Uthaymeen رحمهم الله — along with AAOIFI Standard No. 12 guidance on Musharakah Mutanaqisah as the preferred real estate financing structure.</p>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ══ 6. CASH FLOW ══ -->
+    <div class="chapter" id="tab-cashflow">
+      <div class="chapter-header">
+        <div class="chapter-num">6</div>
+        <div class="chapter-title">
+          <h2>Cash Flow Analysis Tab</h2>
+          <p>12-month pro forma and 5-year projections</p>
+        </div>
+      </div>
+
+      <p>This tab builds a detailed forward-looking cash flow model using the income and expense data from the DSCR Calculator, adjusted by growth rate assumptions you provide. Click <strong>"Generate Pro Forma"</strong> to populate the table.</p>
+
+      <h3>Projection Assumption Inputs</h3>
+      <div class="field-grid">
+        <div class="field-card">
+          <div class="fc-name">Annual Rent Growth Rate (%)</div>
+          <div class="fc-desc">Expected annual percentage increase in rental income. Used to project rising rents month-over-month.</div>
+          <div class="fc-example">Default: 3% · US national average 2023–2025</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-name">Annual Expense Inflation (%)</div>
+          <div class="fc-desc">Expected annual increase in operating expenses (taxes, insurance, maintenance). Should reflect local inflation trends.</div>
+          <div class="fc-example">Default: 2.5%</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-name">Zakat Set-Aside Rate (%)</div>
+          <div class="fc-desc">Percentage of monthly NOI reserved for Zakat. The obligatory rate is 2.5% on wealth above the nisab threshold — applied here to investment income for transparency.</div>
+          <div class="fc-example">Default: 2.5% (Islamic standard)</div>
+        </div>
+        <div class="field-card">
+          <div class="fc-name">Sadaqah / Charitable Giving (%)</div>
+          <div class="fc-desc">Optional voluntary charitable giving above Zakat. Part of the Creed-to-Commerce wealth purification principle. Increases barakah in the investment insha'Allah.</div>
+          <div class="fc-example">Default: 1% · Adjust to your preference</div>
+        </div>
+      </div>
+
+      <h3>Reading the 12-Month Pro Forma Table</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Month</strong></td><td>Calendar month (Jan–Dec)</td></tr>
+            <tr><td><strong>Gross Rent</strong></td><td>Rental income adjusted for growth rate each month</td></tr>
+            <tr><td><strong>Vacancy Loss</strong></td><td>Estimated lost income due to vacancy (shown in red)</td></tr>
+            <tr><td><strong>Effective Rent</strong></td><td>Gross Rent minus Vacancy Loss — actual expected income</td></tr>
+            <tr><td><strong>Total Expenses</strong></td><td>All operating costs adjusted for expense inflation</td></tr>
+            <tr><td><strong>NOI</strong></td><td>Net Operating Income = Effective Rent − Expenses</td></tr>
+            <tr><td><strong>Debt Service</strong></td><td>Your monthly halal financing payment (constant)</td></tr>
+            <tr><td><strong>DSCR</strong></td><td>Month-by-month DSCR ratio — green if ≥ 1.25</td></tr>
+            <tr><td><strong>Net Cash Flow</strong></td><td>NOI minus Debt Service — your actual monthly profit/loss</td></tr>
+            <tr><td><strong>Zakat</strong></td><td>Estimated monthly Zakat set-aside based on your rate</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-gold">
+        <span class="callout-icon">💡</span><strong>5-Year Summary:</strong> The right card shows a year-by-year projection of Annual NOI, Net Cash Flow, and DSCR for Years 1–5 — useful for long-term investment planning presentations or financing applications.
+      </div>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ══ 7. BENCHMARKS ══ -->
+    <div class="chapter" id="tab-benchmarks">
+      <div class="chapter-header">
+        <div class="chapter-num">7</div>
+        <div class="chapter-title">
+          <h2>Investor Benchmarks Tab</h2>
+          <p>Reference standards for DSCR and halal finance</p>
+        </div>
+      </div>
+
+      <p>This is a <strong>reference-only</strong> tab — no data entry required. It provides comprehensive benchmark tables to help you interpret your results in context.</p>
+
+      <div class="qr-grid">
+        <div class="qr-card">
+          <h4>📊 DSCR Threshold Table</h4>
+          <p>Six DSCR bands from Below 1.0 (Negative) to 1.6+ (Excellent), with color-coded ratings. Use this to understand how lenders classify your DSCR score.</p>
+        </div>
+        <div class="qr-card">
+          <h4>🏦 Halal Finance Requirements</h4>
+          <p>Key lender requirements: minimum equity (20–25%), maximum financing ratio (75–80%), minimum credit score (640+), required cash reserves (6 months), and property condition standards.</p>
+        </div>
+        <div class="qr-card">
+          <h4>📈 Return Benchmarks</h4>
+          <p>Three-column table showing minimum and target values for Cap Rate, Cash-on-Cash, GRM, Expense Ratio, Break-Even Occupancy, and 5-year IRR.</p>
+        </div>
+        <div class="qr-card">
+          <h4>🏢 Halal Lender Landscape</h4>
+          <p>US Islamic lenders (Guidance Residential, LARIBA, Devon Bank, UIF) and global Islamic banks (Maybank Islamic, Al Rajhi, Dubai Islamic Bank) with their minimum DSCR and financing structures.</p>
+        </div>
+      </div>
+
+      <h3>Malaysian Market Context</h3>
+      <p>A dedicated panel covers BNM (Bank Negara Malaysia) Shariah Advisory Council standards, including the Malaysian DSR (Debt Service Ratio) limit of 70%, minimum DSCR of 1.15 for investment properties, and Real Property Gains Tax (RPGT) exemption rules after 6 years — particularly relevant for Professor Ansari's Kuala Lumpur base of operations.</p>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ══ 8. CREED-TO-COMMERCE ══ -->
+    <div class="chapter" id="tab-creed">
+      <div class="chapter-header">
+        <div class="chapter-num">8</div>
+        <div class="chapter-title">
+          <h2>Creed-to-Commerce Tab</h2>
+          <p>Professor Ansari's proprietary halal wealth framework</p>
+        </div>
+      </div>
+
+      <p>This tab is a <strong>reference and education</strong> panel — no data entry required. It presents the philosophical and methodological foundation that governs every aspect of this tool.</p>
+
+      <h3>The Seven Pillars of Creed-to-Commerce Real Estate</h3>
+
+      <div class="steps">
+        <div class="step"><div class="step-num" style="font-family:'Amiri',serif;font-size:16px;">١</div>
+          <div class="step-body"><div class="step-title">Aqeedah Foundation (Creed)</div>
+          <div class="step-desc">Every investment decision begins with tawheed consciousness. Wealth is an amanah (trust) from Allah — not owned, but managed. DSCR analysis must start with niyyah (intention).</div></div>
+        </div>
+        <div class="step"><div class="step-num" style="font-family:'Amiri',serif;font-size:16px;">٢</div>
+          <div class="step-body"><div class="step-title">Halal Sourcing (Tahqiq)</div>
+          <div class="step-desc">Property income, tenant type, financing structure, and business use must pass a five-point Shariah screen before any financial calculation is acted upon.</div></div>
+        </div>
+        <div class="step"><div class="step-num" style="font-family:'Amiri',serif;font-size:16px;">٣</div>
+          <div class="step-body"><div class="step-title">Due Diligence (Tathabbut)</div>
+          <div class="step-desc">Thorough evidence-based analysis using DSCR, Cap Rate, Cash-on-Cash, and GRM. No speculation (gharar) — only data-driven decisions.</div></div>
+        </div>
+        <div class="step"><div class="step-num" style="font-family:'Amiri',serif;font-size:16px;">٤</div>
+          <div class="step-body"><div class="step-title">Risk Management (Mizan)</div>
+          <div class="step-desc">Maintain 6-month cash reserves. Maintain DSCR ≥ 1.25. Never over-leverage. Balance (mizan) is a Quranic command referenced in Surah Al-Rahman 55:7–9.</div></div>
+        </div>
+        <div class="step"><div class="step-num" style="font-family:'Amiri',serif;font-size:16px;">٥</div>
+          <div class="step-body"><div class="step-title">Wealth Purification (Zakat/Sadaqah)</div>
+          <div class="step-desc">2.5% Zakat set-aside on investment income meeting the nisab threshold. Voluntary sadaqah above Zakat is a barakah multiplier encoded directly into the Cash Flow calculator.</div></div>
+        </div>
+        <div class="step"><div class="step-num" style="font-family:'Amiri',serif;font-size:16px;">٦</div>
+          <div class="step-body"><div class="step-title">Community Impact (Maslaha)</div>
+          <div class="step-desc">Prioritize investments that create community benefit: affordable housing, Muslim-owned businesses, Global South market development. Profit with purpose.</div></div>
+        </div>
+        <div class="step"><div class="step-num" style="font-family:'Amiri',serif;font-size:16px;">٧</div>
+          <div class="step-body"><div class="step-title">Long-Term Legacy (Akhirah Orientation)</div>
+          <div class="step-desc">Investment decisions are made with the next life in mind — preferring sadaqah jariyah opportunities, waqf-adjacent structures, and intergenerational halal wealth preservation.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ══ 9. SUMMARY REPORT ══ -->
+    <div class="chapter" id="tab-report">
+      <div class="chapter-header">
+        <div class="chapter-num">9</div>
+        <div class="chapter-title">
+          <h2>Summary Report Tab</h2>
+          <p>Auto-generated full investment scorecard</p>
+        </div>
+      </div>
+
+      <p>The Summary Report is <strong>automatically generated</strong> once you enter data in the DSCR Calculator. It requires no additional input. If you navigate here before entering DSCR data, you will see a prompt to return to the calculator.</p>
+
+      <p>The report includes a <strong>dark navy header</strong> with BMPA branding and the date of analysis, followed by four key metric cards (DSCR, Cap Rate, Cash-on-Cash, Monthly NCF), and the full <strong>7-point BMPA Creed-to-Commerce Scorecard</strong>:</p>
+
+      <ul class="checklist">
+        <li><span class="cl-icon">📊</span><strong>DSCR ≥ 1.25</strong> — Halal lender minimum threshold</li>
+        <li><span class="cl-icon">💰</span><strong>Positive Monthly Cash Flow</strong> — After all expenses and financing</li>
+        <li><span class="cl-icon">📈</span><strong>Cap Rate ≥ 5%</strong> — Minimum return on property value</li>
+        <li><span class="cl-icon">💵</span><strong>Cash-on-Cash ≥ 6%</strong> — Return on equity contributed</li>
+        <li><span class="cl-icon">📐</span><strong>GRM &lt; 15</strong> — Price-to-rent ratio check</li>
+        <li><span class="cl-icon">⚙️</span><strong>Expense Ratio &lt; 55%</strong> — Operating efficiency check</li>
+        <li><span class="cl-icon">🏠</span><strong>Break-Even Occupancy &lt; 90%</strong> — Vacancy protection buffer</li>
+      </ul>
+
+      <p>The report closes with <strong>Professor Ansari's Advisory Note</strong> in both Arabic and English, reminding the investor that Shariah compliance precedes financial qualification in the Creed-to-Commerce hierarchy.</p>
+
+      <div class="callout callout-navy">
+        <span class="callout-icon">🖨️</span><strong>Print Tip:</strong> Use your browser's Print function (Ctrl+P / Cmd+P) to save the Summary Report as a PDF for your investment files or financing applications. The sidebar and buttons are automatically hidden in print view.
+      </div>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ══ 10. FORMULAS ══ -->
+    <div class="chapter" id="formulas">
+      <div class="chapter-header">
+        <div class="chapter-num">10</div>
+        <div class="chapter-title">
+          <h2>Formulas Explained</h2>
+          <p>The math behind every metric</p>
+        </div>
+      </div>
+
+      <h3>Core DSCR Formula</h3>
+      <div class="formula">
+        DSCR <span class="f-eq">=</span> Net Operating Income (NOI) <span class="f-eq">÷</span> Monthly Debt Service
+        <span class="f-note">A DSCR of 1.25 means the property generates $1.25 for every $1.00 owed — a 25% safety cushion.</span>
+      </div>
+
+      <h3>Net Operating Income (NOI)</h3>
+      <div class="formula">
+        NOI <span class="f-eq">=</span> Effective Gross Income <span class="f-eq">−</span> Total Operating Expenses
+        <span class="f-note">Effective Gross Income = (Gross Rent × (1 − Vacancy Rate)) + Other Income</span>
+      </div>
+
+      <h3>Capitalization Rate (Cap Rate)</h3>
+      <div class="formula">
+        Cap Rate <span class="f-eq">=</span> (Annual NOI <span class="f-eq">÷</span> Purchase Price) <span class="f-eq">×</span> 100
+        <span class="f-note">A property-level metric — independent of financing. Target: ≥ 5–6% for residential.</span>
+      </div>
+
+      <h3>Cash-on-Cash Return (CoC)</h3>
+      <div class="formula">
+        CoC <span class="f-eq">=</span> (Annual Net Cash Flow <span class="f-eq">÷</span> Total Cash Invested) <span class="f-eq">×</span> 100
+        <span class="f-note">Total Cash Invested = Down Payment. Target: ≥ 8%. Accounts for financing structure.</span>
+      </div>
+
+      <h3>Gross Rent Multiplier (GRM)</h3>
+      <div class="formula">
+        GRM <span class="f-eq">=</span> Purchase Price <span class="f-eq">÷</span> Annual Gross Rent
+        <span class="f-note">A quick price screen. A GRM of 10 means the property costs 10 years of gross rent. Lower is better.</span>
+      </div>
+
+      <h3>Break-Even Occupancy Rate</h3>
+      <div class="formula">
+        BEO <span class="f-eq">=</span> (Total Expenses + Debt Service) <span class="f-eq">÷</span> Gross Rent <span class="f-eq">×</span> 100
+        <span class="f-note">The % of rent needed to cover all obligations. Below 80% provides strong vacancy protection.</span>
+      </div>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ══ 11. BENCHMARKS REFERENCE ══ -->
+    <div class="chapter" id="benchmarks-ref">
+      <div class="chapter-header">
+        <div class="chapter-num">11</div>
+        <div class="chapter-title">
+          <h2>Benchmark Quick Reference</h2>
+          <p>At-a-glance thresholds for Muslim investors</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th>Minimum</th><th>BMPA Target</th><th>Excellent</th></tr></thead>
+          <tbody>
+            <tr><td><strong>DSCR</strong></td><td class="tw">1.10</td><td class="tg">1.25–1.35</td><td class="tg">1.60+</td></tr>
+            <tr><td><strong>Cap Rate</strong></td><td class="tw">4%</td><td class="tg">6–8%</td><td class="tg">8%+</td></tr>
+            <tr><td><strong>Cash-on-Cash</strong></td><td class="tw">6%</td><td class="tg">8–12%</td><td class="tg">12%+</td></tr>
+            <tr><td><strong>GRM</strong></td><td class="tw">&lt; 15</td><td class="tg">&lt; 12</td><td class="tg">&lt; 10</td></tr>
+            <tr><td><strong>Expense Ratio</strong></td><td class="tw">&lt; 55%</td><td class="tg">&lt; 50%</td><td class="tg">&lt; 40%</td></tr>
+            <tr><td><strong>Break-Even Occ.</strong></td><td class="tw">&lt; 90%</td><td class="tg">&lt; 85%</td><td class="tg">&lt; 75%</td></tr>
+            <tr><td><strong>Monthly Cash Flow</strong></td><td class="tw">$0+</td><td class="tg">$300+/mo</td><td class="tg">$600+/mo</td></tr>
+            <tr><td><strong>Down Payment</strong></td><td class="tw">20%</td><td class="tg">25%</td><td class="tg">30%+</td></tr>
+            <tr><td><strong>Cash Reserves</strong></td><td class="tw">3 months</td><td class="tg">6 months</td><td class="tg">12 months</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ══ 12. SHARIAH REFERENCE ══ -->
+    <div class="chapter" id="shariah-ref">
+      <div class="chapter-header">
+        <div class="chapter-num">12</div>
+        <div class="chapter-title">
+          <h2>Shariah Framework Reference</h2>
+          <p>Islamic finance structures and principles</p>
+        </div>
+      </div>
+
+      <h3>The Three Halal Financing Structures</h3>
+
+      <div class="qr-grid">
+        <div class="qr-card" style="border-left-color:var(--success);">
+          <h4>✅ Musharakah Mutanaqisah<br/>(Diminishing Partnership)</h4>
+          <p>You and the bank co-own the property. You gradually buy out the bank's share over time through payments that combine rent for their portion and equity purchase. <strong>BMPA's recommended structure.</strong> Endorsed by AAOIFI Standard No. 12.</p>
+        </div>
+        <div class="qr-card" style="border-left-color:var(--gold);">
+          <h4>🏦 Murabaha (Cost-Plus Sale)</h4>
+          <p>The bank buys the property and sells it to you at an agreed markup, payable in installments. The profit margin is fixed upfront — no floating rates. Widely used in US Islamic financing (LARIBA, Devon Bank).</p>
+        </div>
+        <div class="qr-card" style="border-left-color:var(--navy-light);">
+          <h4>🏠 Ijarah wa Iqtina (Lease-to-Own)</h4>
+          <p>The bank purchases the property and leases it to you. At the end of the lease period, ownership transfers to you. Used by several GCC and Malaysian Islamic banks.</p>
+        </div>
+        <div class="qr-card" style="border-left-color:var(--danger);">
+          <h4>❌ Conventional Mortgage</h4>
+          <p>Interest-based mortgage — <strong>not permissible</strong> under Shariah. Involves riba, which is explicitly prohibited in Al-Baqarah 2:275, 278–279. Do not use regardless of rate.</p>
+        </div>
+      </div>
+
+      <h3>Key Prohibitions (What Makes Investment Haram)</h3>
+      <ul class="checklist">
+        <li><span class="cl-icon">🚫</span><strong>Riba (Interest)</strong> — Any guaranteed return on money lent, regardless of how it is named or structured.</li>
+        <li><span class="cl-icon">🚫</span><strong>Gharar (Excessive Uncertainty)</strong> — Speculative investments where the outcome is highly uncertain; gambling-adjacent structures.</li>
+        <li><span class="cl-icon">🚫</span><strong>Maysir (Gambling)</strong> — Any investment that resembles a zero-sum game of chance rather than a productive economic activity.</li>
+        <li><span class="cl-icon">🚫</span><strong>Haram Tenant Use</strong> — Property used for alcohol, gambling, adult entertainment, or other prohibited purposes contaminating the income stream.</li>
+        <li><span class="cl-icon">🚫</span><strong>Zulm (Injustice/Exploitation)</strong> — Predatory pricing, price-gouging tenants, or exploitative lease terms.</li>
+      </ul>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ══ 13. FAQ ══ -->
+    <div class="chapter" id="faq">
+      <div class="chapter-header">
+        <div class="chapter-num">13</div>
+        <div class="chapter-title">
+          <h2>Frequently Asked Questions</h2>
+          <p>Common questions from BMPA investors</p>
+        </div>
+      </div>
+
+      <h3>Can I use this tool for properties outside the United States?</h3>
+      <p>Yes. The DSCR formula is universal. The Benchmarks tab includes Malaysian BNM standards, and the Halal Lender table covers GCC and Malaysian Islamic banks. You may need to adjust thresholds to match your local Islamic banking requirements.</p>
+
+      <h3>What if my DSCR is below 1.25 — is the property completely disqualified?</h3>
+      <p>A DSCR below 1.25 means the property will not qualify for most DSCR-based Islamic finance products. However, you may still be able to proceed by: increasing the down payment (reducing debt service), negotiating a higher rent, reducing expenses, or seeking a private Musharakah (partnership) arrangement that does not use conventional DSCR lending.</p>
+
+      <h3>Does this tool give a fatwa on whether a specific property is halal?</h3>
+      <p>No. This tool provides an analytical framework informed by well-established Islamic finance principles. For a binding religious ruling on a specific transaction, consult a qualified Islamic scholar or a recognized Shariah supervisory board (such as those associated with AAOIFI or BNM's SAC).</p>
+
+      <h3>My property is financed through a conventional bank — what should I do?</h3>
+      <p>If you are currently in a conventional mortgage, the Shariah Screening tab will flag this as a critical issue. The BMPA position, consistent with the mainstream Ahlus Sunnah wal Jama'ah scholars, is to seek refinancing through a Shariah-compliant structure as soon as possible. Professor Ansari recommends consulting Guidance Residential, LARIBA, or UIF Corporation in the US, or Maybank Islamic / CIMB Islamic for Malaysian properties.</p>
+
+      <h3>Is Zakat due on rental income?</h3>
+      <p>There is scholarly difference of opinion on the precise Zakat calculation for rental income. The conservative and widely-applied view (endorsed by many contemporary scholars including Sheikh Ibn Baz رحمه الله) is that Zakat is due at 2.5% on the net rental income that meets the nisab threshold and has been held for one lunar year. The app's 2.5% set-aside is a practical approximation — verify your specific situation with a scholar.</p>
+
+      <h3>Can I save my analysis or export it?</h3>
+      <p>Use your browser's <strong>Print function (Ctrl+P / Cmd+P)</strong> and select "Save as PDF" to export the Summary Report tab. This creates a professional PDF with BMPA branding. Full save/load functionality will be available in a future version of the application.</p>
+
+      <h3>Does the tool work on mobile?</h3>
+      <p>Yes — the app is fully responsive and tested on mobile browsers. The tabs scroll horizontally on small screens. For detailed data entry (particularly the 12-month pro forma), a tablet or desktop screen is recommended for the best experience.</p>
+
+      <div class="callout callout-gold" style="margin-top:28px;">
+        <span class="callout-icon">🌙</span><strong>Final Word from Professor Ansari:</strong> <em>"An investment that passes all financial metrics but fails the Shariah screen is not a halal investment — full stop. The numbers serve the deen, not the other way around. May Allah bless your wealth, purify your earnings, and grant you halal prosperity in this life and the next."</em> — Prof. Zaid Ansari (ABD), BMPA
+      </div>
+    </div>
+
+  </div><!-- /article -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="f-ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <strong>BMPA DSCR Analyzer — User Manual</strong><br/>
+    The Balanced Middle Path Academy, LLC · <strong>Creed-to-Commerce™ Framework</strong><br/>
+    Prof. Zaid Ansari (ABD) · Kuala Lumpur, Malaysia<br/>
+    <em style="font-size:10px;">For educational purposes only. Not a fatwa, legal, or financial advisory. Consult qualified scholars and advisors for specific rulings and decisions. جزاكم الله خيراً</em>
+  </footer>
+
+</main>
+</div><!-- /layout -->
+
+<script>
+// Sidebar toggle
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// Close sidebar on outside click (mobile)
+document.addEventListener('click', (e) => {
+  const sb = document.getElementById('sidebar');
+  const btn = document.querySelector('.mob-toggle');
+  if (sb.classList.contains('open') && !sb.contains(e.target) && !btn.contains(e.target)) {
+    sb.classList.remove('open');
+  }
+});
+
+// Reading progress bar
+window.addEventListener('scroll', () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+  document.getElementById('readingBar').style.width = pct + '%';
+});
+
+// Scroll-reveal for chapters
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.chapter').forEach(c => observer.observe(c));
+
+// Active nav highlight on scroll
+const navItems = document.querySelectorAll('.nav-item');
+const chapters = document.querySelectorAll('.chapter');
+window.addEventListener('scroll', () => {
+  let current = '';
+  chapters.forEach(c => {
+    if (window.scrollY >= c.offsetTop - 120) current = c.id;
+  });
+  navItems.forEach(n => {
+    n.classList.remove('active');
+    if (n.getAttribute('href') === '#' + current) n.classList.add('active');
+  });
+});
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.innerWidth < 900) document.getElementById('sidebar').classList.remove('open');
+    }
+  });
+});
+</script>
+</body>
+</html>
